@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💀⃤SYSTEM LOCKED - GALXXX💀⃤</title>
+    <style>
+        html, body {
+            width: 100%; height: 100%; margin: 0; padding: 0;
+            overflow: hidden; background: #000; font-family: 'Courier New', monospace;
+            filter: grayscale(100%) contrast(120%);
+        }
+
+        /* Efek CRT Scanline */
+        body::after {
+            content: ""; position: fixed; inset: 0;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.15), rgba(0,0,0,0.15) 1px, transparent 2px, transparent 4px);
+            pointer-events: none; mix-blend-mode: overlay; z-index: 10000;
+        }
+
+        #matrix { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+        #lockScreen {
+            position: fixed; inset: 0; display: flex;
+            justify-content: center; align-items: center;
+            z-index: 999;
+        }
+
+        .lock {
+            border: 2px solid white; padding: 30px; border-radius: 5px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+            width: 90%; max-width: 400px;
+            background: rgba(0,0,0,0.9); color: #fff; text-align: center;
+        }
+
+        .title { font-size: 24px; letter-spacing: 5px; margin-bottom: 20px; text-shadow: 0 0 10px white; }
+
+        .terminal {
+            background: #050505; padding: 15px; border: 1px solid #333;
+            margin-bottom: 20px; text-align: left;
+        }
+
+        .bigText { color: #00ffcc; font-size: 16px; margin: 5px 0; font-weight: bold; }
+
+        input {
+            width: 80%; padding: 10px; background: transparent;
+            border: 1px solid white; color: white; text-align: center;
+            font-size: 18px; outline: none; margin-bottom: 10px;
+        }
+
+        button {
+            width: 85%; padding: 12px; background: white; border: none;
+            color: black; font-weight: bold; cursor: pointer;
+        }
+
+        /* Teks Pop-up Glitch */
+        .glitch-text-popup {
+            position: fixed;
+            color: white;
+            font-weight: bold;
+            z-index: 997;
+            pointer-events: none;
+            text-shadow: 2px 2px red, -2px -2px blue;
+            white-space: nowrap;
+        }
+
+        .spawn-warning {
+            position: fixed; font-weight: bold; z-index: 998;
+            pointer-events: none; text-shadow: 0 0 8px red;
+            animation: flicker 0.15s infinite;
+        }
+
+        @keyframes flicker { 0% { opacity: 0.3; } 50% { opacity: 1; } 100% { opacity: 0.3; } }
+
+        @keyframes intenseShake {
+            0% { transform: translate(8px, 8px) rotate(0deg); }
+            25% { transform: translate(-8px, -8px) rotate(-3deg); }
+            50% { transform: translate(-15px, 5px) rotate(4deg); }
+            75% { transform: translate(15px, -5px) rotate(-2deg); }
+            100% { transform: translate(0, 0); }
+        }
+
+        #flash { position: fixed; inset: 0; background: white; opacity: 0; z-index: 1001; pointer-events: none; }
+        #glitchOverlay { position: fixed; inset: 0; background: rgba(255, 0, 0, 0.5); display: none; z-index: 1001; pointer-events: none; }
+        
+        .scary-image { position: fixed; z-index: 1005; pointer-events: none; filter: contrast(250%) brightness(35%); }
+        .scary-text { position: fixed; z-index: 1006; pointer-events: none; color: white; font-weight: bold; text-shadow: 0 0 35px red; }
+
+        #audioHint {
+            position: fixed; bottom: 10px; width: 100%; text-align: center;
+            color: #555; font-size: 10px; z-index: 1002; letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body onclick="initAudio()">
+
+<audio id="bgMusic" loop>
+    <source src="ssstik.io_1776489407014.mp3" type="audio/mpeg">
+</audio>
+
+<div id="flash"></div>
+<div id="glitchOverlay"></div>
+<canvas id="matrix"></canvas>
+<div id="audioHint">CLICK TO INITIALIZE ENCRYPTED TERMINAL</div>
+
+<div id="lockScreen">
+    <div class="lock" id="box">
+        <div class="title"> 𓂺LOCKED BY GALXX</div>
+        <div class="terminal">
+            <div class="bigText">> HACKER: GALXXX</div>
+            <div class="bigText">> STATUS: ENCRYPTED_SYSTEM</div>
+            <div class="bigText">> DANA: 08973572323 (50K)</div>
+        </div>
+        <input type="password" id="pin" placeholder="ENTER ACCESS KEY" maxlength="10">
+        <button onclick="checkPin()">DECRYPT SYSTEM</button>
+    </div>
+</div>
+
+<script>
+let audioCtx;
+let isAudioInit = false;
+const scaryPhotoUrl = "1759323067116.jpg"; 
+const scarySymbols = ["𓀐𓂺", "𓀐𓂸", "☠︎", "☣︎", "666", "DIE", "ERROR", "卍", "𓂺", "𓀐"];
+const warningTexts = ["WARNING: SYSTEM BREACH", "ACCESS DENIED", "SYSTEM CORRUPTED"];
+
+const rainHieroglyphs = ["𓀐𓂺", "𓀐𓂸"];
+const rainJoker = ["𝐖𝐄𝐋𝐂𝐎𝐌𝐄 J꙰O꙰K꙰E꙰R꙰", "ඞYOU ARE GඞY"];
+
+function initAudio() {
+    if (isAudioInit) return;
+    document.getElementById('bgMusic').play();
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    startDreadAmbience();
+    setInterval(spawnWarningText, 350);
+    setInterval(spawnGlitchPopup, 200); 
+    document.getElementById('audioHint').style.display = 'none';
+    isAudioInit = true;
+}
+
+function spawnGlitchPopup() {
+    for(let i = 0; i < 2; i++) {
+        const txt = document.createElement('div');
+        txt.className = 'glitch-text-popup';
+        txt.innerText = "¡ kΠ∅w ¥⁰'re G∆¥";
+        txt.style.left = (Math.random() * 90 - 5) + "%";
+        txt.style.top = (Math.random() * 90) + "%";
+        txt.style.fontSize = (Math.random() * 20 + 10) + "pt";
+        txt.style.opacity = (Math.random() * 0.5 + 0.5);
+        txt.style.transform = `rotate(${Math.random() * 10 - 5}deg)`;
+        document.body.appendChild(txt);
+        setTimeout(() => txt.remove(), 1000);
+    }
+}
+
+function spawnWarningText() {
+    const warn = document.createElement('div');
+    warn.className = 'spawn-warning';
+    warn.innerText = warningTexts[Math.floor(Math.random() * warningTexts.length)];
+    warn.style.color = "#ff0000";
+    warn.style.left = Math.random() * 75 + "%";
+    warn.style.top = Math.random() * 90 + "%";
+    warn.style.fontSize = "16pt";
+    document.body.appendChild(warn);
+    setTimeout(() => warn.remove(), 2500);
+}
+
+function startDreadAmbience() {
+    const drone = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    drone.type = 'sine';
+    drone.frequency.setValueAtTime(35, audioCtx.currentTime);
+    g1.gain.setValueAtTime(0.04, audioCtx.currentTime); 
+    drone.connect(g1);
+    g1.connect(audioCtx.destination);
+    drone.start();
+}
+
+function playChaosSounds() {
+    const o1 = audioCtx.createOscillator();
+    const g1 = audioCtx.createGain();
+    o1.type = 'square';
+    o1.frequency.setValueAtTime(250 + Math.random() * 400, audioCtx.currentTime);
+    g1.gain.setValueAtTime(0.2, audioCtx.currentTime);
+    o1.connect(g1);
+    g1.connect(audioCtx.destination);
+    o1.start(); o1.stop(audioCtx.currentTime + 0.1);
+}
+
+function spawnChaos() {
+    const img = document.createElement('img');
+    img.src = scaryPhotoUrl;
+    img.className = 'scary-image';
+    const s = Math.random() * 350 + 200;
+    img.style.width = s + 'px';
+    img.style.top = Math.random() * (window.innerHeight - s) + 'px';
+    img.style.left = Math.random() * (window.innerWidth - s) + 'px';
+    document.body.appendChild(img);
+
+    for(let i=0; i<8; i++) {
+        const txt = document.createElement('div');
+        txt.className = 'scary-text';
+        txt.innerText = scarySymbols[Math.floor(Math.random() * scarySymbols.length)];
+        txt.style.fontSize = (Math.random() * 70 + 30) + "px";
+        txt.style.top = Math.random() * window.innerHeight + 'px';
+        txt.style.left = Math.random() * window.innerWidth + 'px';
+        document.body.appendChild(txt);
+        setTimeout(() => txt.remove(), 120);
+    }
+    setTimeout(() => img.remove(), 120);
+}
+
+function checkPin() {
+    let pin = document.getElementById("pin");
+    pin.blur(); 
+
+    if (pin.value.toUpperCase() === "GALXXX") {
+        // Efek Sukses
+        document.getElementById("box").innerHTML = `
+            <div class="title" style="color: #00ff00;">ACCESS GRANTED</div>
+            <div style="font-size: 30px; margin: 20px 0;">SELAMAT✔</div>
+            <div style="font-size: 20px; font-family: serif;">𝖂𝖍𝖆𝖙 𝖙𝖍𝖊 𝖘𝖎𝖌𝖒𝖆</div>
+        `;
+        setTimeout(() => {
+            location.replace("https://google.com");
+        }, 3000);
+    } else {
+        document.getElementById("flash").style.opacity = "1";
+        document.getElementById("glitchOverlay").style.display = "block";
+        document.body.style.animation = "intenseShake 0.05s infinite";
+        
+        let jTimer = setInterval(() => {
+            spawnChaos();
+            playChaosSounds();
+        }, 130);
+
+        setTimeout(() => {
+            clearInterval(jTimer);
+            document.getElementById("flash").style.opacity = "0";
+            document.getElementById("glitchOverlay").style.display = "none";
+            document.body.style.animation = "none";
+        }, 2000);
+
+        pin.value = "";
+    }
+}
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+let fontSize = 18;
+let columns = Math.floor(w / 28);
+let drops1 = Array(columns).fill(1); 
+let drops2 = Array(columns).fill(-25); 
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.1)"; 
+    ctx.fillRect(0, 0, w, h);
+    ctx.font = fontSize + "px Courier New";
+
+    ctx.fillStyle = "#aaa";
+    drops1.forEach((y, i) => {
+        const text = rainHieroglyphs[Math.floor(Math.random() * rainHieroglyphs.length)];
+        ctx.fillText(text, i * 28, y * fontSize);
+        if (y * fontSize > h && Math.random() > 0.975) drops1[i] = 0;
+        drops1[i]++;
+    });
+
+    ctx.fillStyle = "#fff";
+    ctx.shadowBlur = 8;
+    ctx.shadowColor = "#fff";
+    drops2.forEach((y, i) => {
+        if (i % 4 === 0) {
+            const text = rainJoker[Math.floor(Math.random() * rainJoker.length)];
+            ctx.fillText(text, i * 28, y * fontSize);
+            if (y * fontSize > h && Math.random() > 0.985) drops2[i] = 0;
+            drops2[i]++;
+        }
+    });
+    ctx.shadowBlur = 0;
+}
+
+setInterval(drawMatrix, 60);
+
+window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    columns = Math.floor(w / 28);
+    drops1 = Array(columns).fill(1);
+    drops2 = Array(columns).fill(-25);
+});
+
+document.getElementById("pin").addEventListener("keypress", (e) => {
+    if (e.key === "Enter") checkPin();
+});
+</script>
+</body>
+</html>
